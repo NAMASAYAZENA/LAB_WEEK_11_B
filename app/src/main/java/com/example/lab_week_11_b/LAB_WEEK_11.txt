@@ -1,0 +1,49 @@
+Nama    :Muhammad Ganesar Zena
+NIM     :00000102230
+
+1. Bagian kode yang menangani proses penyimpanan foto ke path sesuai URI adalah ketika aplikasi membuat URI untuk file gambar dan memberikan URI tersebut kepada kamera melalui takePictureLauncher.
+
+kodenya:
+
+photoInfo = providerFileManager.generatePhotoUri(System.currentTimeMillis())
+photoInfo?.let { info ->
+    takePictureLauncher.launch(info.uri)
+}
+
+
+Kode ini bertanggung untuk:
+
+-Membuat URI tempat kamera akan menyimpan foto
+
+-Mengirim URI tersebut ke kamera agar hasil foto langsung disimpan ke lokasi yang sudah ditentukan
+
+___________________________________________________________________________________________________________________________________________________________________________________________________________________
+2. Penjelasan atribut FileInfo.kt
+
+Dalam FileInfo.kt, terdapat 5 atribut. Dua yang ditanyakan:
+
+a. Atribut pertama: uri
+
+URI merujuk pada lokasi atau alamat file tempat foto hasil tangkapan kamera disimpan. URI ini digunakan kamera sebagai tujuan penyimpanan file, dan biasanya berbentuk (content://....)
+
+b. Atribut keempat: relativePath
+
+relativePath menunjukkan folder tujuan di dalam penyimpanan perangkat ketika file dipindahkan ke MediaStore. Contohnya: "Pictures/LAB11".
+Folder ini yang akan ditampilkan oleh aplikasi Gallery sebagai lokasi file.
+
+___________________________________________________________________________________________________________________________________________________________________________________________________________________
+3. (Bonus) Urutan proses dari pengambilan foto hingga tersimpan di MediaStore
+
+-Pengguna menekan tombol untuk mengambil foto.
+
+-Aplikasi membuat URI file sementara melalui generatePhotoUri().
+
+-URI tersebut diberikan ke kamera melalui takePictureLauncher.launch(uri).
+
+-Kamera menggunakan URI itu sebagai lokasi penyimpanan foto dan menuliskan hasil foto ke file sementara.
+
+-Setelah proses pengambilan selesai, aplikasi membuat entri baru di MediaStore berisi metadata (nama file, MIME type, relativePath, dan sebagainya).
+
+-File sementara dipindahkan atau disalin ke lokasi akhir sesuai relativePath di MediaStore.
+
+-MediaStore memperbarui daftar file, sehingga foto tampil di aplikasi Gallery.
